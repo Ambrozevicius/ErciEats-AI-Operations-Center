@@ -1,0 +1,25 @@
+# Operating systems
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.zip
+
+# Secrets and local configuration
+.env
+.env.*
+credentials/
+secrets/
+*.pem
+*.key
+
+# Backups that should not be committed
+backups/

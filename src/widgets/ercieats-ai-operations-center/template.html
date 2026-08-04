@@ -1,0 +1,409 @@
+<div class="ops-shell">
+
+  <section class="ops-header">
+
+    <div>
+      <div class="ops-eyebrow">
+        ERCIEATS AI OPERATIONS CENTER
+      </div>
+
+      <h1>
+        Inteligência operacional em tempo real
+      </h1>
+
+      <p>
+        Visibilidade sobre pedidos em risco, recuperações,
+        decisões automatizadas e supervisão humana.
+      </p>
+    </div>
+
+    <div class="ops-header-actions">
+
+      <div class="ops-updated">
+        Atualizado em
+        <strong>{{c.data.generatedAt}}</strong>
+      </div>
+
+      <button
+        class="ops-refresh"
+        ng-click="c.refresh()"
+        ng-disabled="c.loading">
+
+        <i
+          class="fa"
+          ng-class="{
+            'fa-refresh': !c.loading,
+            'fa-spinner fa-spin': c.loading
+          }">
+        </i>
+
+        <span ng-if="!c.loading">
+          Atualizar dados
+        </span>
+
+        <span ng-if="c.loading">
+          Atualizando...
+        </span>
+
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <div
+    class="ops-error"
+    ng-if="c.data.error">
+
+    {{c.data.error}}
+  </div>
+
+
+  <section class="ops-metrics">
+
+    <div class="ops-metric">
+
+      <div class="ops-metric-icon">
+        <i class="fa fa-eye"></i>
+      </div>
+
+      <div class="ops-metric-label">
+        Pedidos monitorados
+      </div>
+
+      <div class="ops-metric-value">
+        {{c.data.metrics.monitored}}
+      </div>
+
+    </div>
+
+
+    <div class="ops-metric danger">
+
+      <div class="ops-metric-icon">
+        <i class="fa fa-exclamation-triangle"></i>
+      </div>
+
+      <div class="ops-metric-label">
+        Pedidos em risco
+      </div>
+
+      <div class="ops-metric-value">
+        {{c.data.metrics.atRisk}}
+      </div>
+
+    </div>
+
+
+    <div class="ops-metric success">
+
+      <div class="ops-metric-icon">
+        <i class="fa fa-check-circle"></i>
+      </div>
+
+      <div class="ops-metric-label">
+        Pedidos recuperados
+      </div>
+
+      <div class="ops-metric-value">
+        {{c.data.metrics.recovered}}
+      </div>
+
+    </div>
+
+
+    <div class="ops-metric warning">
+
+      <div class="ops-metric-icon">
+        <i class="fa fa-user"></i>
+      </div>
+
+      <div class="ops-metric-label">
+        Aguardando aprovação
+      </div>
+
+      <div class="ops-metric-value">
+        {{c.data.metrics.awaitingApproval}}
+      </div>
+
+    </div>
+
+
+    <div class="ops-metric">
+
+      <div class="ops-metric-icon">
+        <i class="fa fa-line-chart"></i>
+      </div>
+
+      <div class="ops-metric-label">
+        Taxa de recuperação
+      </div>
+
+      <div class="ops-metric-value">
+        {{c.data.metrics.recoveryRate}}%
+      </div>
+
+    </div>
+
+
+    <div class="ops-metric">
+
+      <div class="ops-metric-icon">
+        <i class="fa fa-cogs"></i>
+      </div>
+
+      <div class="ops-metric-label">
+        Agentes registrados
+      </div>
+
+      <div class="ops-metric-value">
+        {{c.data.metrics.registeredAgents}}
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="ops-main-grid">
+
+    <div class="ops-panel ops-orders-panel">
+
+      <div class="ops-panel-header">
+
+        <div>
+          <h2>Pedidos prioritários</h2>
+
+          <p>
+            Pedidos com risco alto, crítico ou recuperação ativa.
+          </p>
+        </div>
+
+        <span class="ops-live">
+          <span class="ops-live-dot"></span>
+          Monitoramento ativo
+        </span>
+
+      </div>
+
+
+      <div
+        class="ops-empty"
+        ng-if="!c.data.priorityOrders.length">
+
+        Nenhum pedido prioritário no momento.
+      </div>
+
+
+      <div
+        class="ops-table-wrap"
+        ng-if="c.data.priorityOrders.length">
+
+        <table class="ops-table">
+
+          <thead>
+            <tr>
+              <th>Pedido</th>
+              <th>Restaurante</th>
+              <th>Risco</th>
+              <th>Atraso</th>
+              <th>Recuperação</th>
+              <th>Atualização</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            <tr
+              ng-repeat="order in c.data.priorityOrders">
+
+              <td>
+                <strong>{{order.order_id}}</strong>
+
+                <small>
+                  {{order.customer}}
+                </small>
+              </td>
+
+              <td>
+                {{order.restaurant}}
+              </td>
+
+              <td>
+                <span
+                  class="ops-badge"
+                  ng-class="'risk-' + order.risk_class">
+
+                  {{order.risk_level}}
+                  · {{order.risk_score}}
+                </span>
+              </td>
+
+              <td>
+                {{order.delay_minutes}} min
+              </td>
+
+              <td>
+                <strong>
+                  {{order.recovery_status}}
+                </strong>
+
+                <small ng-if="order.approval_required">
+                  Supervisão humana exigida
+                </small>
+              </td>
+
+              <td>
+                {{order.updated_at}}
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+
+    <div class="ops-panel ops-approval-panel">
+
+      <div class="ops-panel-header">
+
+        <div>
+          <h2>Aprovações humanas</h2>
+
+          <p>
+            Casos que ultrapassaram os limites da automação.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div
+        class="ops-empty"
+        ng-if="!c.data.approvals.length">
+
+        Nenhuma aprovação pendente.
+      </div>
+
+
+      <div
+        class="ops-approval"
+        ng-repeat="approval in c.data.approvals">
+
+        <div class="ops-approval-icon">
+          <i class="fa fa-shield"></i>
+        </div>
+
+        <div class="ops-approval-content">
+
+          <strong>
+            {{approval.order}}
+          </strong>
+
+          <p>
+            {{approval.name}}
+          </p>
+
+          <div class="ops-approval-meta">
+
+            <span>
+              Risco {{approval.risk_score}}
+            </span>
+
+            <span>
+              {{approval.approval_status}}
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <section class="ops-panel ops-decisions-panel">
+
+    <div class="ops-panel-header">
+
+      <div>
+        <h2>Últimas decisões</h2>
+
+        <p>
+          Trilha de auditoria de agentes, workflows e pessoas.
+        </p>
+      </div>
+
+    </div>
+
+
+    <div
+      class="ops-empty"
+      ng-if="!c.data.decisions.length">
+
+      Nenhuma decisão registrada.
+    </div>
+
+
+    <div
+      class="ops-decision"
+      ng-repeat="decision in c.data.decisions">
+
+      <div class="ops-agent-icon">
+
+        <i
+          class="fa"
+          ng-class="{
+            'fa-user':
+              decision.agent === 'Human Supervisor',
+
+            'fa-cog':
+              decision.agent !== 'Human Supervisor'
+          }">
+        </i>
+
+      </div>
+
+
+      <div class="ops-decision-body">
+
+        <div class="ops-decision-title">
+
+          <strong>{{decision.agent}}</strong>
+
+          <span>
+            {{decision.order}}
+          </span>
+
+        </div>
+
+        <p>{{decision.action}}</p>
+
+        <small>
+          {{decision.executed_at}}
+        </small>
+
+      </div>
+
+
+      <div
+        class="ops-outcome"
+        ng-class="'outcome-' + decision.outcome_class">
+
+        {{decision.outcome}}
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

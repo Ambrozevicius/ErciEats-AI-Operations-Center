@@ -1,0 +1,277 @@
+<div class="ee-page">
+
+  <nav class="ee-nav">
+    <div class="ee-brand">
+      erci<span>eats</span>
+    </div>
+
+    <div class="ee-nav-label">
+      AI-First Delivery
+    </div>
+  </nav>
+
+  <section class="ee-hero">
+    <div class="ee-hero-copy">
+      <div class="ee-eyebrow">
+        OPERAÇÃO INTELIGENTE
+      </div>
+
+      <h1>
+        Seu pedido, sempre sobre controle.
+      </h1>
+
+      <p>
+        Acompanhamento em tempo real com recuperação
+        inteligente de atrasos e supervisão humana
+        para decisões críticas.
+      </p>
+
+      <form
+  class="ee-search"
+  ng-submit="c.search()">
+
+  <input
+    type="text"
+    ng-model="c.orderNumber"
+    placeholder="Número do pedido"
+    autocomplete="off">
+
+  <input
+    type="email"
+    ng-model="c.customerEmail"
+    placeholder="E-mail utilizado na compra"
+    autocomplete="email">
+
+  <button
+    type="submit"
+    ng-disabled="c.loading">
+
+    <span ng-if="!c.loading">
+      Acompanhar pedido
+    </span>
+
+    <span ng-if="c.loading">
+      Carregando...
+    </span>
+
+  </button>
+</form>
+      <div
+        class="ee-error"
+        ng-if="c.data.error">
+
+        {{c.data.error}}
+      </div>
+    </div>
+
+    <div class="ee-hero-visual">
+      <div class="ee-ai-orbit">
+        <div class="ee-ai-core">
+          <i class="fa fa-bolt"></i>
+        </div>
+
+        <div class="ee-orbit ee-orbit-one"></div>
+        <div class="ee-orbit ee-orbit-two"></div>
+      </div>
+    </div>
+  </section>
+
+  <section
+    class="ee-content"
+    ng-if="c.data.order">
+
+    <div class="ee-order-header">
+      <div>
+        <div class="ee-small-label">
+          PEDIDO DE {{c.data.order.customer_name}}
+        </div>
+
+        <h2>
+          {{c.data.order.order_id}}
+        </h2>
+
+        <p>
+          {{c.data.order.restaurant}}
+        </p>
+      </div>
+
+      <button
+        class="ee-refresh"
+        ng-click="c.refresh()">
+
+        <i class="fa fa-refresh"></i>
+        Atualizar status
+      </button>
+    </div>
+
+    <div
+      class="ee-status-banner ee-normal"
+      ng-if="!c.data.order.is_at_risk &&
+             !c.data.order.is_recovering &&
+             !c.data.order.is_recovered">
+
+      <div class="ee-status-icon">
+        <i class="fa fa-check"></i>
+      </div>
+
+      <div>
+        <strong>Seu pedido está seguindo normalmente</strong>
+
+        <p>
+          Nossa operação está acompanhando cada etapa
+          da entrega em tempo real.
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="ee-status-banner ee-risk"
+      ng-if="c.data.order.is_recovering">
+
+      <div class="ee-status-icon">
+        <i class="fa fa-shield"></i>
+      </div>
+
+      <div>
+        <strong>
+          Estamos cuidando do seu pedido
+        </strong>
+
+        <p>
+          Identificamos um possível atraso antes que ele
+          afetasse sua entrega. Uma recuperação inteligente
+          já foi iniciada.
+        </p>
+      </div>
+    </div>
+
+    <div
+      class="ee-status-banner ee-success"
+      ng-if="c.data.order.is_recovered">
+
+      <div class="ee-status-icon">
+        <i class="fa fa-check-circle"></i>
+      </div>
+
+      <div>
+        <strong>
+          Pedido recuperado com sucesso
+        </strong>
+
+        <p>
+          Nossa operação coordenou restaurante,
+          logística e atendimento para reduzir
+          o impacto do atraso.
+        </p>
+      </div>
+    </div>
+
+    <div class="ee-grid">
+
+      <div class="ee-card ee-summary">
+
+        <div class="ee-card-title">
+          Resumo da entrega
+        </div>
+
+        <div class="ee-info-row">
+          <span>Status</span>
+          <strong>
+            {{c.data.order.order_status}}
+          </strong>
+        </div>
+
+        <div class="ee-info-row">
+          <span>Risco operacional</span>
+          <strong>
+            {{c.data.order.risk_level}}
+          </strong>
+        </div>
+
+        <div class="ee-info-row">
+          <span>Atraso estimado</span>
+          <strong>
+            {{c.data.order.delay_minutes}} minutos
+          </strong>
+        </div>
+
+        <div class="ee-info-row">
+          <span>Recuperação</span>
+          <strong>
+            {{c.data.order.recovery_status}}
+          </strong>
+        </div>
+
+        <div
+          class="ee-info-row"
+          ng-if="c.data.order.customer_notified">
+
+          <span>Cliente notificado</span>
+          <strong>Sim</strong>
+        </div>
+
+      </div>
+
+      <div class="ee-card">
+
+        <div class="ee-card-title">
+          Jornada do pedido
+        </div>
+
+        <div class="ee-timeline">
+
+          <div
+            class="ee-step"
+            ng-repeat="step in c.data.order.timeline"
+            ng-class="{'is-done': step.done}">
+
+            <div class="ee-step-dot">
+              <i
+                class="fa fa-check"
+                ng-if="step.done">
+              </i>
+            </div>
+
+            <div class="ee-step-label">
+              {{step.label}}
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div
+      class="ee-card ee-activity-card"
+      ng-if="c.data.activities.length">
+
+      <div class="ee-card-title">
+        Recuperação inteligente
+      </div>
+
+      <div
+        class="ee-activity"
+        ng-repeat="activity in c.data.activities">
+
+        <div class="ee-activity-icon">
+          <i class="fa fa-cog"></i>
+        </div>
+
+        <div>
+          <strong>{{activity.agent}}</strong>
+          <p>{{activity.action}}</p>
+        </div>
+
+        <div class="ee-activity-outcome">
+          {{activity.outcome}}
+        </div>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>
