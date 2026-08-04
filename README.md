@@ -859,15 +859,12 @@ A apresentação utilizada no CareerNow está disponível no Canva:
 
 ---
 
+
 ## Autor
 
 Desenvolvido por **Isaac Ambrozevicius**.
 
-
-linkedin: https://www.linkedin.com/in/isaac-ambrozevicius/
-
-
-
+[LinkedIn](https://www.linkedin.com/in/isaac-ambrozevicius/)
 
 - ServiceNow Certified System Administrator — CSA
 - ServiceNow Certified Application Developer — CAD
@@ -875,5 +872,4 @@ linkedin: https://www.linkedin.com/in/isaac-ambrozevicius/
 - Professional Scrum Master I — PSM I
 - Professional Scrum Product Owner I — PSPO I
 - Software Engineering Student — FIAP
-- ServiceNow Junior Analyst ar Artycs.ai
----
+- ServiceNow Junior Analyst at Artycs
