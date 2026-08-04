@@ -863,22 +863,17 @@ A apresentação utilizada no CareerNow está disponível no Canva:
 
 Desenvolvido por **Isaac Ambrozevicius**.
 
+
+linkedin: https://www.linkedin.com/in/isaac-ambrozevicius/
+
+
+
+
 - ServiceNow Certified System Administrator — CSA
 - ServiceNow Certified Application Developer — CAD
 - ServiceNow Certified Implementation Specialist — Data Foundations
 - Professional Scrum Master I — PSM I
 - Professional Scrum Product Owner I — PSPO I
 - Software Engineering Student — FIAP
-- ServiceNow Junior Analyst
-
+- ServiceNow Junior Analyst ar Artycs.ai
 ---
-
-## Aviso legal
-
-Este é um projeto educacional e demonstrativo criado para o CareerNow 2026.
-
-**ErciEats** é uma empresa fictícia utilizada exclusivamente no contexto do case.
-
-ServiceNow, Now Platform e os nomes de produtos relacionados são marcas de seus respectivos proprietários.
-
-Este repositório não representa uma implementação oficial da ServiceNow e não deve ser utilizado diretamente em produção sem revisão técnica, de segurança e de governança.
