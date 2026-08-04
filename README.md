@@ -2,7 +2,7 @@
 
 > Protótipo funcional desenvolvido na **ServiceNow Now Platform** para demonstrar uma jornada de recuperação inteligente de pedidos em risco, com automação, supervisão humana, experiência do cliente e rastreabilidade das decisões.
 
-![ErciEats AI Operations Center](./docs/images/01-operations-center-overview.png)
+![ErciEats AI Operations Center](./docs/images/01-banner.png)
 
 ---
 
@@ -121,7 +121,7 @@ Quando o risco é crítico:
 
 O portal permite que o cliente informe o número do pedido e o e-mail utilizado na compra.
 
-![Consulta do pedido](./docs/images/03-customer-portal-search.png)
+![Consulta do pedido](./docs/images/03-customer-portal-normal.png)
 
 A experiência foi criada para esconder a complexidade operacional e apresentar somente as informações relevantes ao cliente.
 
@@ -131,7 +131,7 @@ A experiência foi criada para esconder a complexidade operacional e apresentar 
 
 Quando os sinais operacionais pioram, o pedido passa a ser classificado como crítico.
 
-![Pedido aguardando aprovação](./docs/images/04-customer-portal-awaiting-approval.png)
+![Pedido aguardando aprovação](./docs/images/04-order-form-critical.png)
 
 Nesse estado:
 
@@ -166,7 +166,7 @@ A aplicação cria um Recovery Case para centralizar:
 
 Depois que a ação é aprovada, o segundo Flow conclui a recuperação.
 
-![Pedido recuperado](./docs/images/02-customer-portal-recovered.png)
+![Pedido recuperado](./docs/images/02-order-form-healthy.png)
 
 O portal passa a mostrar:
 
@@ -183,7 +183,7 @@ O portal passa a mostrar:
 
 O **ErciEats AI Operations Center** é o dashboard operacional interno da solução.
 
-![Operations Center](./docs/images/01-operations-center-overview.png)
+![Operations Center](./docs/images/01-banner.png)
 
 O widget consulta as três tabelas principais da aplicação e consolida as informações em uma visão executiva.
 
@@ -210,7 +210,7 @@ O widget consulta as três tabelas principais da aplicação e consolida as info
 
 Outro cenário do dashboard pode ser visto abaixo:
 
-![Operations Center com aprovações pendentes](./docs/images/05-operations-center-pending-approvals.png)
+![Operations Center com aprovações pendentes](./docs/images/05-operations-center-critical.png)
 
 ---
 
